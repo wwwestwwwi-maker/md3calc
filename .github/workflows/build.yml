@@ -1,0 +1,33 @@
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -q M3Calc-project.zip
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate and build
+        working-directory: M3Calc
+        run: |
+          xcodegen generate
+          xcodebuild -project M3Calc.xcodeproj -scheme M3Calc \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package IPA
+        working-directory: M3Calc
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/M3Calc.app Payload/
+          zip -qry ../M3Calc.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: M3Calc-ipa
+          path: M3Calc.ipa
