@@ -1,0 +1,23 @@
+name: M3Calc
+options:
+  bundleIdPrefix: dev.m3calc
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  M3Calc:
+    type: application
+    platform: iOS
+    sources: [M3Calc]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.m3calc.app
+        PRODUCT_NAME: M3Calc
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "M3 Calc"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
